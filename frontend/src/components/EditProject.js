@@ -33,7 +33,7 @@ export default function EditProject() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await API.put(`/projects/${id}`, { title, description, status });
+            await API.put(`/projects/updateProject/${id}`, { title, description, status });
             navigate("/dashboard");
         } catch (err) {
             alert(err.response?.data?.message || "Error updating project");

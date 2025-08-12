@@ -6,12 +6,14 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const [token, setToken] = useState(localStorage.getItem("token") || "");
 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
       const { data } = await API.post("/auth/login", { email, password });
       localStorage.setItem("token", data.token);
+      setToken(data.token);
       navigate("/dashboard");
     } catch (err) {
       alert(err.response?.data?.message || "Error logging in");

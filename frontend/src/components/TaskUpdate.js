@@ -1,39 +1,26 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import API from "../api";
-
 export default function TaskUpdate() {
-  const { taskId } = useParams();
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [status, setStatus] = useState("todo");
-  const [dueDate, setDueDate] = useState("");
-  const [projectId, setProjectId] = useState(null);
+  const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const passedTask = location.state?.task;
+
+  const [title, setTitle] = useState(passedTask?.title || "");
+  const [description, setDescription] = useState(passedTask?.description || "");
+  const [status, setStatus] = useState(passedTask?.status || "todo");
+  const [dueDate, setDueDate] = useState(
+    passedTask?.dueDate ? passedTask.dueDate.split("T")[0] : ""
+  );
+  const [projectId, setProjectId] = useState(passedTask?.project || null);
 
 
-  useEffect(() => {
-    const fetchTask = async () => {
-      try {
-        const { data: task } = await API.get(`/tasks/getTasks/${taskId}`);
-        
-
-        setTitle(task.title);
-        setDescription(task.description || "");
-        setStatus(task.status || "todo");
-        setDueDate(task.dueDate ? task.dueDate.split("T")[0] : "");
-        setProjectId(task.project);
-      } catch (err) {
-        alert(err.response?.data?.message || "Error fetching task");
-      }
-    };
-    fetchTask();
-  }, [taskId]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await API.put(`/tasks/updateTask/${taskId}`, {
+      await API.put(`/tasks/updateTask/${id}`, {
         title,
         description,
         status,

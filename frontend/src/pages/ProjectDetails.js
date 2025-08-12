@@ -81,7 +81,7 @@ export default function ProjectDetails() {
         <p className="opacity-90">{project.description}</p>
       </div>
 
-    
+
       <div className="flex gap-3 mb-6">
         <Link
           to={`/edit-project/${project._id}`}
@@ -122,21 +122,21 @@ export default function ProjectDetails() {
 
               <div className="mt-4 flex items-center justify-between">
                 <span
-                  className={`px-3 py-1 text-xs rounded-full font-medium ${
-                    statusColors[task.status] || "bg-gray-100 text-gray-700"
-                  }`}
+                  className={`px-3 py-1 text-xs rounded-full font-medium ${statusColors[task.status] || "bg-gray-100 text-gray-700"
+                    }`}
                 >
                   {task.status}
                 </span>
               </div>
 
               <div className="flex gap-2 mt-4">
-                {/* <Link
+                <Link
                   to={`/edit-task/${task._id}`}
+                  state={{ task }}
                   className="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded text-sm shadow"
                 >
                   ✏️ Edit
-                </Link> */}
+                </Link>
                 <button
                   onClick={() => handleDeleteTask(task._id)}
                   className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm shadow"

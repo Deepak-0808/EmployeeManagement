@@ -13,14 +13,22 @@ export default function Navbar() {
     <nav className="bg-blue-600 text-white shadow-md">
       <div className="container mx-auto flex justify-between items-center px-4 py-3">
         <h1 className="font-bold text-xl tracking-wide">TaskFlow</h1>
-        <div className="space-x-4">
+        <div className="space-x-4 flex items-center">
           {token ? (
-            <button
-              onClick={logout}
-              className="bg-red-500 hover:bg-red-600 transition px-4 py-2 rounded-lg font-medium shadow-sm"
-            >
-              Logout
-            </button>
+            <>
+              <Link
+                to="/dashboard"
+                className="hover:text-yellow-300 transition font-medium"
+              >
+                Dashboard
+              </Link>
+              <button
+                onClick={logout}
+                className="bg-red-500 hover:bg-red-600 transition px-4 py-2 rounded-lg font-medium shadow-sm"
+              >
+                Logout
+              </button>
+            </>
           ) : (
             <>
               <Link
@@ -40,5 +48,6 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+
   );
 }

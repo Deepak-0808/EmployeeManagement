@@ -20,7 +20,7 @@ function App() {
         <Route path="/" element={token ? <Navigate to="/dashboard" /> : <Navigate to="/login" />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={token ? <Dashboard /> : <Navigate to="/login" />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/projects/:id" element={token ? <ProjectDetails /> : <Navigate to="/login" />} />
         <Route path="/add-project" element={token ? <ProjectForm /> : <Navigate to="/login" />} />
         <Route path="/add-task/:projectId" element={token ? <TaskForm /> : <Navigate to="/login" />} />
