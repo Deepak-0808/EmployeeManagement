@@ -34,7 +34,7 @@ export default function EmployeeList() {
         emp.id.toString().includes(search)
     );
     setFilteredEmployees(data);
-    setCurrentPage(1); // reset to first page
+    setCurrentPage(1);
   }, [search, employees]);
 
   // Sorting function
@@ -70,7 +70,6 @@ export default function EmployeeList() {
         toast.success("Employee deleted successfully");
       }
     } catch (err) {
-      console.error("error while deleting:", err);
       toast.error("failed to delete")
     }
   };
