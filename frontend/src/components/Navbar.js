@@ -1,30 +1,57 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const token = localStorage.getItem("token");
+  const userName = localStorage.getItem("email") || "User";
 
   const logout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("email");
     navigate("/login");
   };
 
+  // Helper to highlight active link
+  const isActive = (path) =>
+    location.pathname === path ? "bg-blue-300 text-blue-900" : "hover:bg-blue-200";
+
   return (
-    <nav className="bg-blue-600 text-white shadow-md">
+    <nav className="bg-blue-100 shadow-md">
       <div className="container mx-auto flex justify-between items-center px-4 py-3">
-        <h1 className="font-bold text-xl tracking-wide">TaskFlow</h1>
-        <div className="space-x-4 flex items-center">
+        
+        {/* Left side links */}
+        <div className="flex space-x-4 items-center font-medium">
           {token ? (
             <>
               <Link
-                to="/dashboard"
-                className="hover:text-yellow-300 transition font-medium"
+                to="/"
+                className={`px-3 py-2 rounded-md transition ${isActive("/")}`}
               >
-                Dashboard
+                Home
               </Link>
+              <Link
+                to="/employees"
+                className={`px-3 py-2 rounded-md transition ${isActive("/employees")}`}
+              >
+                Employee List
+              </Link>
+            </>
+          ) : (
+            <h1 className="font-bold text-xl text-blue-900 tracking-wide">
+              Logo
+            </h1>
+          )}
+        </div>
+
+        {/* Right side links */}
+        <div className="flex space-x-4 items-center">
+          {token ? (
+            <>
+              <span className="font-medium text-blue-900 hidden md:flex">{userName}</span>
               <button
                 onClick={logout}
-                className="bg-red-500 hover:bg-red-600 transition px-4 py-2 rounded-lg font-medium shadow-sm"
+                className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition"
               >
                 Logout
               </button>
@@ -33,7 +60,7 @@ export default function Navbar() {
             <>
               <Link
                 to="/login"
-                className="hover:text-yellow-300 transition font-medium"
+                className="px-3 py-2 rounded-md font-medium text-blue-900 hover:bg-blue-200 transition"
               >
                 Login
               </Link>
@@ -48,6 +75,5 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
-
   );
 }

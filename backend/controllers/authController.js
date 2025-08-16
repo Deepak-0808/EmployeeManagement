@@ -6,7 +6,7 @@ const generateToken = (id) => {
     return jwt.sign(
         { id },
         process.env.JWT_SECRET,
-        { expiresIn: "1h" }
+        { expiresIn: "24h" }
     );
 };
 
@@ -30,7 +30,6 @@ exports.registerUser = async (req, res) => {
         res.status(201).json({
             _id: user.id,
             email: user.email,
-            // token: generateToken(user.id)
         });
     } catch (err) {
         res.status(500).json({ message: err.message });

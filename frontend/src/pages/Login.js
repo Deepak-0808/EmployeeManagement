@@ -1,22 +1,24 @@
 import { useState } from "react";
 import API from "../api";
 import { useNavigate, Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  const [token, setToken] = useState(localStorage.getItem("token") || "");
 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await API.post("/auth/login", { email, password });
-      localStorage.setItem("token", data.token);
-      setToken(data.token);
+      const  res = await API.post("/auth/login", { email, password });
+      toast.success("Logged In successfully")
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("email", res.data.email);
       navigate("/dashboard");
     } catch (err) {
-      alert(err.response?.data?.message || "Error logging in");
+      toast.error(err.response?.data?.message || "Error logging in")
+
     }
   };
 

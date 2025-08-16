@@ -1,6 +1,7 @@
 import { useState } from "react";
 import API from "../api";
 import { useNavigate, Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Register() {
   const [email, setEmail] = useState("");
@@ -11,10 +12,11 @@ export default function Register() {
     e.preventDefault();
     try {
       const { data } = await API.post("/auth/register", { email, password });
-      localStorage.setItem("token", data.token);
-      navigate("/dashboard");
+      toast.success("Registered successfully");
+      navigate("/login");
+
     } catch (err) {
-      alert(err.response?.data?.message || "Error registering");
+      toast.error(err.response?.data?.message || "Error registering")
     }
   };
 
